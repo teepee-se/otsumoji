@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <link rel="icon" href="10.PNG">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>国学乙学院大学 - 乙から世界へ、伝説と革命のBridge</title>
+    <style>
+        :root {
+            --main-color: #2b6cb0;
+            --accent-color: #e53e3e;
+            --dark-color: #2d3748;
+            --light-color: #f7fafc;
+            --secondary-color: #4a5568;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--main-color), var(--dark-color));
+            color: white;
+            padding: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .university-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: 0.1rem;
+        }
+        
+        .university-name-en {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            letter-spacing: 0.05rem;
+        }
+        
+        .university-motto {
+            font-style: italic;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .university-motto-fr {
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        nav {
+            background-color: var(--dark-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+        
+        .nav-logo {
+            color: white;
+            font-weight: 700;
+            font-size: 1.5rem;
+            padding: 1rem 0;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-item {
+            position: relative;
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 1.5rem 1rem;
+            display: block;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: white;
+            width: 200px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        
+        .nav-item:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .dropdown-item {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .dropdown-link {
+            color: var(--secondary-color);
+            text-decoration: none;
+            display: block;
+            transition: color 0.3s;
+        }
+        
+        .dropdown-link:hover {
+            color: var(--main-color);
+        }
+        
+        .hero {
+            height: 600px;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('134000.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+        
+        .hero-title {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background-color: var(--accent-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #c53030;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            margin-left: 1rem;
+        }
+        
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: var(--main-color);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+        
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .about-image {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .faculties {
+            margin-bottom: 4rem;
+        }
+        
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .faculty-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .faculty-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .faculty-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .faculty-content {
+            padding: 1.5rem;
+        }
+        
+        .faculty-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--main-color);
+        }
+        
+        .faculty-desc {
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+        }
+        
+        .faculty-link {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .faculty-link::after {
+            content: '→';
+            margin-left: 0.5rem;
+            transition: margin-left 0.3s;
+        }
+        
+        .faculty-link:hover::after {
+            margin-left: 1rem;
+        }
+        
+        .news-section {
+            margin-bottom: 4rem;
+        }
+        
+        .news-item {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 1.5rem;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .news-date {
+            font-weight: 600;
+            color: var(--main-color);
+        }
+        
+        .news-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .news-link {
+            color: var(--dark-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .news-link:hover {
+            color: var(--accent-color);
+        }
+        
+        .news-category {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            background-color: var(--light-color);
+            color: var(--secondary-color);
+            font-size: 0.8rem;
+            border-radius: 4px;
+            margin-right: 0.5rem;
+        }
+        
+        .campus-life {
+            margin-bottom: 4rem;
+        }
+        
+        .life-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .life-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .life-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .life-content {
+            padding: 1.5rem;
+        }
+        
+        .life-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+        
+        .life-desc {
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+        }
+        
+        .contact-section {
+            background-color: var(--light-color);
+            padding: 4rem 0;
+            margin-bottom: 4rem;
+        }
+        
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        
+        .contact-info {
+            font-size: 1.1rem;
+        }
+        
+        .contact-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--main-color);
+        }
+        
+        .contact-item {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .contact-icon {
+            margin-right: 1rem;
+            color: var(--accent-color);
+        }
+        
+        .contact-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+        
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-desc {
+            margin-bottom: 1.5rem;
+            opacity: 0.7;
+        }
+        
+        .footer-title {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-item {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-link {
+            color: white;
+            text-decoration: none;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+        
+        .footer-link:hover {
+            opacity: 1;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            .nav-menu {
+                width: 100%;
+                flex-direction: column;
+            }
+            
+            .nav-item {
+                width: 100%;
+            }
+            
+            .nav-link {
+                padding: 1rem;
+            }
+            
+            .dropdown-menu {
+                position: static;
+                width: 100%;
+                opacity: 1;
+                visibility: visible;
+                box-shadow: none;
+                display: none;
+            }
+            
+            .nav-item:hover .dropdown-menu {
+                display: block;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .university-name {
+                font-size: 2rem;
+            }
+            
+            .university-motto {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .faculty-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1 class="university-name">乙文字学院大学</h1>
+            <p class="university-name-en">OTSUMOJI UNIVERSITY</p>
+            <p class="university-motto">己と書いて乙と読む</p>
+            <p class="university-motto-fr">lukea kanjia, joissa ”we” on kirjoitettu samalla tavalla kuin ”o”.</p>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="nav-container">
+            <div class="nav-logo">乙文字学院大学</div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link">ホーム</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">大学概要</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">学長メッセージ</a>
+                        </div>
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">沿革</a>
+                        </div>
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">理念・目的</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">教育研究</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">学部・学科</a>
+                        </div>
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">大学院</a>
+                        </div>
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">研究所</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">入試情報</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">入試要項</a>
+                        </div>
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">オープンキャンパス</a>
+                        </div>
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">過去問題</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">学生生活</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">キャンパスライフ</a>
+                        </div>
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">サークル活動</a>
+                        </div>
+                        <div class="dropdown-item">
+                            <a href="#" class="dropdown-link">留学制度</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">就職・進路</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">アクセス</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="hero">
+        <div class="hero-content">
+            <h2 class="hero-title">乙から世界へ、伝説と革命のBridge</h2>
+            <p class="hero-subtitle">140年の歴史と最新の教育研究環境を融合させた総合大学</p>
+            <div>
+                <a href="#" class="btn">入学案内</a>
+                <a href="#" class="btn btn-outline">キャンパスツアー</a>
+            </div>
+        </div>
+    </div>
+    
+    <main>
+        <section class="about-section">
+            <h2 class="section-title">乙文字学院大学について</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>乙文字学院大学は2010年に設立された日本右翼的思想研究機関を起源とし、2011年に近代大学として再編された歴史ある総合大学です。乙文字の豊かな自然と右翼的伝統を基盤としながら、グローバルな視点で現代社会が直面する課題に取り組む教育研究を行っています。</p>
+                    <p>大学の特色として、「右翼的教育」を掲げ、日本の伝統的思想と西洋の学問体系を統合した独自のカリキュラムを提供しています。また、全学生が1年次に「国学基礎演習」を必修として受講し、日本の文化的基盤を深く理解することを重視しています。</p>
+                    <p>2025年現在、4学部16学科、大学院6研究科を擁し、約8,000名の学生が学んでいます。横浜キャンパス（文系学部）と千葉キャンパス（理系学部）の2キャンパス制を採用し、それぞれの地域特性を活かした教育環境を整えています。</p>
+                </div>
+                <img src="10.PNG" alt="乙文字学院大学" class="about-image">
+            </div>
+        </section>
+        
+        <section class="faculties">
+            <h2 class="section-title">学部・学科</h2>
+            <div class="faculty-grid">
+                <div class="faculty-card">
+                    <img src="https://placehold.co/600x400" alt="伝統国学部の講義風景 和装の教授が古書を解説している様子" class="faculty-image">
+                    <div class="faculty-content">
+                        <h3 class="faculty-title">伝統国学部</h3>
+                        <p class="faculty-desc">日本の思想・文化・歴史を体系的に学ぶ学部。古典研究から現代日本文化論まで、幅広い分野をカバーします。</p>
+                        <a href="#" class="faculty-link">詳細を見る</a>
+                    </div>
+                </div>
+                
+                <div class="faculty-card">
+                    <img src="https://placehold.co/600x400" alt="国際共生学部の学生たち 多様な国籍の学生がディスカッションしている様子" class="faculty-image">
+                    <div class="faculty-content">
+                        <h3 class="faculty-title">国際共生学部</h3>
+                        <p class="faculty-desc">グローバル化時代の異文化理解と共生をテーマに、語学力と文化的感受性を養う学部です。</p>
+                        <a href="#" class="faculty-link">詳細を見る</a>
+                    </div>
+                </div>
+                
+                <div class="faculty-card">
+                    <img src="https://placehold.co/600x400" alt="自然共生科学部の実習風景 学生が山岳地帯で生態調査を行っている様子" class="faculty-image">
+                    <div class="faculty-content">
+                        <h3 class="faculty-title">自然共生科学部</h3>
+                        <p class="faculty-desc">乙の豊かな自然環境を活かし、人間と自然の持続可能な関係を探求する理系学部です。</p>
+                        <a href="#" class="faculty-link">詳細を見る</a>
+                    </div>
+                </div>
+                
+                <div class="faculty-card">
+                    <img src="https://placehold.co/600x400" alt="革新芸術学部の作品展 学生が創作した現代アート作品の数々" class="faculty-image">
+                    <div class="faculty-content">
+                        <h3 class="faculty-title">革新芸術学部</h3>
+                        <p class="faculty-desc">伝統芸術と先端メディアアートを融合させ、新たな表現方法を追求する芸術系学部です。</p>
+                        <a href="#" class="faculty-link">詳細を見る</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="news-section">
+            <h2 class="section-title">新着情報</h2>
+            <div class="news-item">
+                <div class="news-date">2024.06.15</div>
+                <div>
+                    <h3 class="news-title"><a href="#" class="news-link"><span class="news-category">入試</span>2025年度 入学試験要項を公開しました</a></h3>
+                    <p>2025年度の一般入学試験、推薦入学試験の要項を公開しました。</p>
+                </div>
+            </div>
+            <div class="news-item">
+                <div class="news-date">2024.05.30</div>
+                <div>
+                    <h3 class="news-title"><a href="#" class="news-link"><span class="news-category">研究</span>本学教授チーム、日本思想史研究で文化庁表彰</a></h3>
+                    <p>伝統国学部の研究チームが「近世日本思想の再構築」研究で文化庁長官表彰を受賞しました。</p>
+                </div>
+            </div>
+            <div class="news-item">
+                <div class="news-date">2024.05.20</div>
+                <div>
+                    <h3 class="news-title"><a href="#" class="news-link"><span class="news-category">国際交流</span>フランス・リヨン第三大学と学術交流協定締結</a></h3>
+                    <p>フィンランド国際大学と学術交流協定を締結し、学生交換プログラムを開始します。</p>
+                </div>
+            </div>
+            <div class="news-item">
+                <div class="news-date">2024.04.10</div>
+                <div>
+                    <h3 class="news-title"><a href="#" class="news-link"><span class="news-category">イベント</span>第35回国学文化祭「和華繚乱」開催決定</a></h3>
+                    <p>10月15日～17日の3日間、学内で国学文化祭を開催します。今年のテーマは「和華繚乱」です。</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="campus-life">
+            <h2 class="section-title">キャンパスライフ</h2>
+            <div class="life-grid">
+                <div class="life-card">
+                    <img src="bug_kamakiri.png" alt="学食「和敬庵」の様子 伝統的な和食膳と現代風メニューが並ぶ" class="life-image">
+                    <div class="life-content">
+                        <h3 class="life-title">学食「蟷螂亭」</h3>
+                        <p class="life-desc">地元神奈川の食材ぞんぶんに使った和食中心のメニューが人気。栄養バランスが考慮されていない</p>
+                    </div>
+                </div>
+                
+                <div class="life-card">
+                    <img src="https://placehold.co/600x400" alt="茶道部のお点前披露 着物姿の学生が伝統的な茶会を再現" class="life-image">
+                    <div class="life-content">
+                        <h3 class="life-title">サークル活動</h3>
+                        <p class="life-desc">日本文化系から国際交流系まで、100を超える公認サークルが活動しています。</p>
+                    </div>
+                </div>
+                
+                <div class="life-card">
+                    <img src="図書館 (1).jpg" alt="図書館和書閲覧室 貴重な古典籍が並ぶ伝統的な空間" class="life-image">
+                    <div class="life-content">
+                        <h3 class="life-title">図書館</h3>
+                        <p class="life-desc">国学関係の貴重資料を多数所蔵。24時間利用可能な学習スペースも完備。</p>
+                    </div>
+                </div>
+                
+                <div class="life-card">
+                    <img src="https://placehold.co/600x400" alt="学生寮「修明寮」の外観 瓦屋根の日本家屋風建築" class="life-image">
+                    <div class="life-content">
+                        <h3 class="life-title">学生寮</h3>
+                        <p class="life-desc">伝統的な乙文字風デザインの寮。茶の間を共有する「共生」の精神を重視。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="contact-section">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3 class="contact-title">お問い合わせ</h3>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <p>〒230-0054 神奈川県横浜市鶴見区大黒ふ頭20</p>
+                            <p>乙文字学院大学 入試広報課</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <p>TEL: 現在はEメールでの対応のみ</p>
+                            <p>FAX: 現在はEメールでの対応のみ</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <p>E-mail: otsumoji@gmail.com</p>
+                            <p>受付時間: 　平日1:00～5:00 17:00～20:00</p>
+                            <p>　　　　　　休日　24時間対応</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3 class="contact-title">お問い合わせフォーム</h3>
+                    <div class="form-group">
+                        <label for="name" class="form-label">お名前</label>
+                        <input type="text" id="name" class="form-input" placeholder="氏名">
+                    </div>
+                    <div class="form-group">
+                        <label for="email" class="form-label">メールアドレス</label>
+                        <input type="email" id="email" class="form-input" placeholder="example@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject" class="form-label">件名</label>
+                        <input type="text" id="subject" class="form-input" placeholder="お問い合わせ内容">
+                    </div>
+                    <div class="form-group">
+                        <label for="message" class="form-label">お問い合わせ内容</label>
+                        <textarea id="message" class="form-input form-textarea" placeholder="お問い合わせ内容を詳しくご記入ください"></textarea>
+                    </div>
+                    <button type="submit" class="btn">送信する</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="footer-logo">OTU</div>
+                <p class="footer-desc">乙文字学院大学は2010年の創立以来、「乙」の精神で教育研究に取り組んでいます。</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4 class="footer-title">大学案内</h4>
+                <ul class="footer-links">
+                    <li class="footer-item"><a href="#" class="footer-link">学長メッセージ</a></li>
+                    <li class="footer-item"><a href="#" class="footer-link">大学の理念</a></li>
+                    <li class="footer-item"><a href="#" class="footer-link">沿革</a></li>
+                    <li class="footer-item"><a href="#" class="footer-link">組織・役員</a></li>
+                    <li class="footer-item"><a href="#" class="footer-link">キャンパスマップ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4 class="footer-title">入試情報</h4>
+                <ul class="footer-links">
+                    <li class="footer-item"><a href="#" class="footer-link">学部入試</a></li>
+                    <li class="footer-item"><a href="#" class="footer-link">大学院入試</a></li>
+                    <li class="footer-item"><a href="#" class="footer-link">留学生入試</a></li>
+                    <li class="footer-item"><a href="#" class="footer-link">オープンキャンパス</a></li>
+                    <li class="footer-item"><a href="#" class="footer-link">資料請求</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4 class="footer-title">その他</h4>
+                <ul class="footer-links">
+                    <li class="footer-item"><a href="#" class="footer-link">サイトマップ</a></li>
+                    <li class="footer-item"><a href="#" class="footer-link">プライバシーポリシー</a></li>
+                    <li class="footer-item"><a href="#" class="footer-link">採用情報</a></li>
+                    <li class="footer-item"><a href="#" class="footer-link">お問い合わせ</a></li>
+                    <li class="footer-item"><a href="#" class="footer-link">アクセス</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2010 乙文字学院大学 All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // 簡単なアニメーションスクリプト
+        document.addEventListener('DOMContentLoaded', function() {
+            // スクロール時のヘッダー変化
+            window.addEventListener('scroll', function() {
+                const nav = document.querySelector('nav');
+                if (window.scrollY > 100) {
+                    nav.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.2)';
+                } else {
+                    nav.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+                }
+            });
+            
+            // ニュースアイテムのホバーアニメーション
+            const newsItems = document.querySelectorAll('.news-item');
+            newsItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.backgroundColor = '#f8f9fa';
+                });
+                item.addEventListener('mouseleave', function() {
+                    this.style.backgroundColor = 'transparent';
+                });
+            });
+            
+            // モバイルメニューのトグル
+            const mobileMenuToggle = document.createElement('div');
+            mobileMenuToggle.innerHTML = '☰';
+            mobileMenuToggle.style.position = 'fixed';
+            mobileMenuToggle.style.bottom = '20px';
+            mobileMenuToggle.style.right = '20px';
+            mobileMenuToggle.style.backgroundColor = 'var(--main-color)';
+            mobileMenuToggle.style.color = 'white';
+            mobileMenuToggle.style.width = '50px';
+            mobileMenuToggle.style.height = '50px';
+            mobileMenuToggle.style.borderRadius = '50%';
+            mobileMenuToggle.style.display = 'flex';
+            mobileMenuToggle.style.justifyContent = 'center';
+            mobileMenuToggle.style.alignItems = 'center';
+            mobileMenuToggle.style.fontSize = '24px';
+            mobileMenuToggle.style.cursor = 'pointer';
+            mobileMenuToggle.style.zIndex = '999';
+            mobileMenuToggle.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.2)';
+            
+            document.body.appendChild(mobileMenuToggle);
+            
+            mobileMenuToggle.addEventListener('click', function() {
+                const navMenu = document.querySelector('.nav-menu');
+                navMenu.classList.toggle('show');
+            });
+            
+            // レスポンシブ対応
+            function checkMobile() {
+                if (window.innerWidth <= 768) {
+                    document.querySelector('.nav-menu').classList.add('mobile');
+                } else {
+                    document.querySelector('.nav-menu').classList.remove('mobile');
+                }
+            }
+            
+            window.addEventListener('resize', checkMobile);
+            checkMobile();
+        });
+    </script>
+</body>
+</html>
